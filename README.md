@@ -35,6 +35,24 @@ Name | Description
 token | (Required) An authentication token to enable secure communication. The token will be automatically set by CNCjs.
 host | (Optional) Specifies the host to connect to. Defaults to an empty string.
 
+### Request widget state changes
+
+Import `setWidgetState` from `src/lib/widget.js` to request a state change:
+
+```js
+import { setWidgetState } from '../../lib/widget';
+
+setWidgetState({ expanded: false }); // Collapse the widget
+setWidgetState({ expanded: true, fullscreen: true }); // Enter fullscreen
+setWidgetState({ fullscreen: false }); // Exit fullscreen
+```
+
+The helper sends a `widget:setState` message to the CNCjs parent. Only boolean
+`expanded` and `fullscreen` values are sent. Omitted fields stay unchanged. The
+helper does not send a message outside an iframe or when no valid field is
+provided. The CNCjs host must support `widget:setState`. Fullscreen takes
+priority over a request to collapse the widget.
+
 ### Fullscreen and color mode
 
 The boilerplate accepts `widget:state` messages with `payload: { fullscreen: boolean }` independently of the `change` message used for port selection. Both the initial state and later transitions toggle `html.widget-fullscreen` so you can adapt the layout; missing or non-boolean values leave it alone. State and port messages can arrive in either order. This is CNCjs widget fullscreen, not the browser Fullscreen API.
